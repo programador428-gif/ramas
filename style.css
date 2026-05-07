@@ -1,3 +1,99 @@
-body { font-family: sans-serif; background-color: #f4f4f4; color: #333; padding: 20px; }
-.comando { background: white; padding: 15px; margin-bottom: 10px; border-left: 5px solid #2ecc71; border-radius: 4px; }
-h1 { color: #2c3e50; }
+:root {
+  --base: #1e1e2e;
+  --mantle: #181825;
+  --crust: #11111b;
+  --text: #cdd6f4;
+  --subtext: #a6adc8;
+  --lavender: #b4befe;
+  --blue: #89b4fa;
+  --sapphire: #74c7ec;
+  --mauve: #cba6f7;
+  --green: #a6e3a1;
+  --surface0: #313244;
+  --glow: rgba(137, 180, 250, 0.3);
+}
+
+body {
+  font-family: 'Segoe UI', Roboto, Helvetica, sans-serif;
+  background-color: var(--base);
+  color: var(--text);
+  margin: 0;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(203, 166, 247, 0.05) 0%, transparent 20%),
+    radial-gradient(circle at 90% 80%, rgba(137, 180, 250, 0.05) 0%, transparent 20%);
+}
+
+header {
+  text-align: center;
+  margin-bottom: 50px;
+  border-bottom: 1px solid var(--surface0);
+  padding-bottom: 20px;
+  width: 100%;
+  max-width: 800px;
+}
+
+h1 {
+  color: var(--mauve);
+  font-size: 2.5rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-shadow: 0 0 15px rgba(203, 166, 247, 0.5);
+  margin-bottom: 5px;
+}
+
+header p {
+  color: var(--subtext);
+  font-style: italic;
+  font-size: 1.1rem;
+}
+
+#contenedor {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  width: 100%;
+  max-width: 1000px;
+}
+
+.comando {
+  background: var(--mantle);
+  padding: 25px;
+  border-radius: 12px;
+  border: 1px solid var(--surface0);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.comando:hover {
+  transform: translateY(-5px);
+  border-color: var(--blue);
+  box-shadow: 0 0 20px var(--glow);
+}
+
+.comando h2 {
+  color: var(--blue);
+  margin-top: 0;
+  font-family: monospace;
+  font-size: 1.4rem;
+  display: flex;
+  align-items: center;
+}
+
+.comando h2::before {
+  content: ">";
+  margin-right: 10px;
+  color: var(--green);
+  opacity: 0.7;
+}
+
+.comando p {
+  color: var(--subtext);
+  line-height: 1.6;
+  margin-bottom: 0;
+}
